@@ -8,6 +8,7 @@ import ImageSearch from "./pages/ImageSearch";
 import ItemDetail from "./pages/ItemDetail";
 import MyPage from "./pages/MyPage";
 import Sell from "./pages/Sell";
+import Shelf from "./pages/Shelf";
 import { StyleDetail, StyleMap } from "./pages/Styles";
 import TextSearch from "./pages/TextSearch";
 
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/login" element={<AuthPage mode="login" />} />
             <Route path="/signup" element={<AuthPage mode="signup" />} />
             <Route path="/sell" element={<RequireLogin><Sell /></RequireLogin>} />
+            <Route path="/shelf" element={<RequireLogin><Shelf /></RequireLogin>} />
             <Route path="/mypage" element={<RequireLogin><MyPage /></RequireLogin>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

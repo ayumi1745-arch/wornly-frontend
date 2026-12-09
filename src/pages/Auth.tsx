@@ -7,7 +7,8 @@ import { ErrorText } from "../components";
 export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
   const { login, signup } = useAuth();
   const navigate = useNavigate();
-  const from = (useLocation().state as { from?: string } | null)?.from ?? "/";
+  const state = useLocation().state as { from?: string; files?: File[] } | null;
+  const from = state?.from ?? "/";
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +22,9 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
     try {
       if (mode === "login") await login(email, password);
       else await signup(email, name, password);
-      navigate(from, { replace: true });
+      // トップページでスクショを置いてから登録した人は、そのまま好きの棚へ
+      if (state?.files?.length) navigate("/shelf", { replace: true, state: { files: state.files } });
+      else navigate(from, { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "うまくいきませんでした");
     } finally {

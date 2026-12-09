@@ -27,21 +27,21 @@ export default function Home() {
     <div>
       <section className="hero">
         <div className="hero-text">
-          <p className="eyebrow">Pinterest で見つけた、あの服。</p>
+          <p className="eyebrow">Pinterest で集めた、好きな服のスクショ。</p>
           <h1>
-            スクショで、
+            好きな雰囲気を、
             <br />
-            服が見つかる。
+            覚えておくフリマ。
           </h1>
           <p className="lead">
-            いいなと思った服の画像を置くだけ。AI が服を 1 着ずつ読み取って、似ている服をフリマの出品から探します。
+            好きな服のスクショを棚に置いておくだけ。Wornly があなたの好きを覚えて、フリマの出品から好きそうな服を選びます。
           </p>
         </div>
-        <ImageDrop onFile={(f) => navigate("/search/image", { state: { file: f } })}>
+        <ImageDrop onFiles={(fs) => navigate(user ? "/shelf" : "/signup", { state: { files: fs } })}>
           <div className="drop-inner">
             <span className="drop-icon">＋</span>
-            <strong>スクショをここに置く</strong>
-            <span className="muted">クリックして選ぶ・ドラッグ・貼り付けでも</span>
+            <strong>好きな服のスクショを置く</strong>
+            <span className="muted">何枚でも。クリックして選ぶ・ドラッグ・貼り付けでも</span>
           </div>
         </ImageDrop>
       </section>
@@ -51,7 +51,11 @@ export default function Home() {
           <div className="section-head">
             <div>
               <h2>{recs.personalized ? "あなたへのおすすめ" : "はじめての方へのおすすめ"}</h2>
-              <p className="muted small rec-reason">{recs.reason}</p>
+              {!recs.personalized && (
+                <p className="muted small">
+                  <Link to="/shelf">好きの棚</Link>にスクショを置くと、あなた向けに変わります
+                </p>
+              )}
             </div>
           </div>
           <ItemGrid items={recs.items.map((r) => r.item)} />

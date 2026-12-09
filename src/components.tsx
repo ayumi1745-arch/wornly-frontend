@@ -22,6 +22,7 @@ export function Header() {
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="言葉で探す（例：くすみカラーのゆるニット）" aria-label="言葉で探す" />
       </form>
       <nav className="nav">
+        <NavLink to="/shelf">好きの棚</NavLink>
         <NavLink to="/styles">スタイルの地図</NavLink>
         {user ? (
           <>
@@ -46,13 +47,12 @@ export function Header() {
   );
 }
 
-export function ItemCard({ item, score }: { item: Item; score?: number }) {
+export function ItemCard({ item }: { item: Item }) {
   return (
     <Link to={`/items/${item.id}`} className="card">
       <div className="card-image">
         <img src={imageUrl(item.image_url)} alt={item.title} loading="lazy" />
         {item.status === "sold" && <span className="sold-badge">SOLD</span>}
-        {score !== undefined && <span className="match-badge">似ている度 {Math.round(Math.max(0, score) * 100)}%</span>}
       </div>
       <div className="card-body">
         <p className="card-title">{item.title}</p>
@@ -62,23 +62,36 @@ export function ItemCard({ item, score }: { item: Item; score?: number }) {
   );
 }
 
-export function ItemGrid({ items, scores }: { items: Item[]; scores?: number[] }) {
+// 点（似ている度）は画面に出さない（好みモデルの設計 v3：画面に出すのは服だけ）
+export function ItemGrid({ items }: { items: Item[]; scores?: number[] }) {
   if (items.length === 0) return <p className="muted">まだありません</p>;
   return (
     <div className="grid">
-      {items.map((it, i) => (
-        <ItemCard key={it.id} item={it} score={scores?.[i]} />
+      {items.map((it) => (
+        <ItemCard key={it.id} item={it} />
       ))}
     </div>
   );
 }
 
-export function ImageDrop({ onFile, children, compact }: { onFile: (f: File) => void; children: ReactNode; compact?: boolean }) {
+export function ImageDrop({
+  onFile,
+  onFiles,
+  children,
+  compact,
+}: {
+  onFile?: (f: File) => void;
+  onFiles?: (fs: File[]) => void;
+  children: ReactNode;
+  compact?: boolean;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const take = (files: FileList | null) => {
-    const f = files?.[0];
-    if (f && f.type.startsWith("image/")) onFile(f);
+    const images = Array.from(files ?? []).filter((f) => f.type.startsWith("image/"));
+    if (images.length === 0) return;
+    if (onFiles) onFiles(images);
+    else onFile?.(images[0]);
   };
   return (
     <div
@@ -98,7 +111,7 @@ export function ImageDrop({ onFile, children, compact }: { onFile: (f: File) => 
       role="button"
       tabIndex={0}
     >
-      <input ref={input} type="file" accept="image/*" hidden onChange={(e) => take(e.target.files)} />
+      <input ref={input} type="file" accept="image/*" multiple={!!onFiles} hidden onChange={(e) => take(e.target.files)} />
       {children}
     </div>
   );

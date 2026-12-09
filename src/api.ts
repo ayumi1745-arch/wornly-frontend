@@ -48,6 +48,7 @@ export type Style = {
 export type MapPoint = { id: number; x: number; y: number; cluster_id: number | null; image_url: string; title: string; price: number };
 export type Recommendations = { reason: string; personalized: boolean; items: ScoredItem[] };
 export type Purchase = { id: number; item: Item; created_at: string };
+export type ShelfShot = { id: number; thumb: string; status: "ok" | "no_clothes" | "failed"; pieces: { category: string }[]; created_at: string };
 
 export const CATEGORIES = ["ワンピース", "トップス", "ニット・スウェット", "アウター", "パンツ", "スカート"];
 
@@ -120,6 +121,9 @@ export const api = {
   searchText: (q: string) => request<ScoredItem[]>(`/search/text?q=${encodeURIComponent(q)}`),
 
   recommendations: () => request<Recommendations>("/recommendations"),
+  shelf: () => request<ShelfShot[]>("/shelf"),
+  addToShelf: (file: File) => request<ShelfShot>("/shelf", { method: "POST", body: fileForm(file) }),
+  removeFromShelf: (id: number) => request<void>(`/shelf/${id}`, { method: "DELETE" }),
   styles: () => request<Style[]>("/styles"),
   styleMap: () => request<MapPoint[]>("/styles/map"),
 };
