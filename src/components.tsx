@@ -10,7 +10,7 @@ export function Header() {
   return (
     <header className="header">
       <Link to="/" className="logo">
-        Mitsuke<span className="logo-sub">ミツケ</span>
+        Wornly<span className="logo-sub">好きな雰囲気を、AI が覚えておくフリマ</span>
       </Link>
       <form
         className="header-search"

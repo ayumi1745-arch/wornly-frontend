@@ -1,9 +1,9 @@
-# Mitsuke（ミツケ）フロントエンド — スクショで、服が見つかるフリマ
+# Wornly（ウォーンリー）フロントエンド — 好きな雰囲気を、AI が覚えておくフリマ
 
 UTokyo Tech Club ハッカソン 2026（テーマ「次世代フリマアプリ」、AI コース）の提出物のフロントエンドです。
 
-- 公開先（Vercel）：https://mitsuke-eight.vercel.app
-- バックエンドのリポジトリ：https://github.com/ayumi1745-arch/mitsuke-backend （機能・設計・AI の説明もこちら）
+- 公開先（Vercel）：https://wornly-two.vercel.app
+- バックエンドのリポジトリ：https://github.com/ayumi1745-arch/wornly-backend （機能・設計・AI の説明もこちら）
 
 ## 技術
 

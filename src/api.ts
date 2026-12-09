@@ -51,7 +51,7 @@ export type Purchase = { id: number; item: Item; created_at: string };
 
 export const CATEGORIES = ["ワンピース", "トップス", "ニット・スウェット", "アウター", "パンツ", "スカート"];
 
-const TOKEN_KEY = "mitsuke_token";
+const TOKEN_KEY = "wornly_token";
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
   set: (t: string) => localStorage.setItem(TOKEN_KEY, t),

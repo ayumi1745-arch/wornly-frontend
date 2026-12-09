@@ -38,7 +38,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        <footer className="footer">Mitsuke — UTTC Hackathon 2026 ／ 商品データは Amazon Reviews 2023（McAuley Lab）のデモ用データです</footer>
+        <footer className="footer">Wornly — UTTC Hackathon 2026 ／ 商品データは Amazon Reviews 2023（McAuley Lab）のデモ用データです</footer>
       </BrowserRouter>
     </AuthProvider>
   );
